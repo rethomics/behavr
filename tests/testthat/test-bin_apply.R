@@ -40,7 +40,7 @@ test_that("bin_apply works with experssions or strings ", {
   dt_binned_t2 <- bin_apply(dt[, -"id"], y = "moving", x=t+mins(30))
   dt_binned_t2[, t := `t + mins(30)` - mins(30)]
   dt_binned_t2[, `t + mins(30)` := NULL]
-  setcolorder(dt_binned_t2, c("t", "moving"))
+  data.table::setcolorder(dt_binned_t2, c("t", "moving"))
   expect_identical(dt_binned, dt_binned_t2)
   expect_identical(dt_binned, dt_binned_t_str)
   expect_identical(dt_binned, dt_binned_t_expr)
