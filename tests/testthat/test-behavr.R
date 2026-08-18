@@ -153,7 +153,7 @@ test_that("filtering data updates metadata", {
 })
 
 test_that("metadata columns can be extracted without id", {
-  met = data.table(id=1, treatment="a", sex="f", key="id")
+  met = data.table::data.table(id=1, treatment="a", sex="f", key="id")
   dt <- toy_dam_data(metadata=met, duration=hours(1))
   dt_bak <- data.table::copy(dt)
   expect_equal(dt[,treatment, meta=T], met[,treatment])
@@ -165,8 +165,8 @@ test_that("metadata columns can be extracted without id", {
   expect_equal(dt[, meta=T], met[,-"treatment"])
   expect_error(dt[, id:=NULL, meta=T], "that removes its key")
 
-  setattr(dt_bak, "metadata", NULL)
-  setattr(dt, "metadata", NULL)
+  data.table::setattr(dt_bak, "metadata", NULL)
+  data.table::setattr(dt, "metadata", NULL)
   expect_equal(dt_bak, dt)
 
 })
